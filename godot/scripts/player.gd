@@ -15,10 +15,11 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	var input_vector := Vector2(
 		Input.get_action_strength("move_right") - Input.get_action_strength("move_left"),
-		Input.get_action_strength("move_back") - Input.get_action_strength("move_forward")
+		Input.get_action_strength("move_forward") - Input.get_action_strength("move_back")
 	)
 	if mobile_controls and mobile_controls.has_method("get_move_vector"):
-		input_vector += mobile_controls.get_move_vector()
+		var touch_vector: Vector2 = mobile_controls.get_move_vector()
+		input_vector += Vector2(touch_vector.x, -touch_vector.y)
 	input_vector = input_vector.limit_length(1.0)
 
 	var forward := -camera_pivot.global_basis.z
