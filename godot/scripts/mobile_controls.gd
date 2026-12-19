@@ -18,7 +18,7 @@ func get_move_vector() -> Vector2:
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventScreenTouch:
-		if event.pressed and event.position.x < get_viewport_rect().size.x * 0.45 and active_touch == -1:
+		if event.pressed and event.position.x < get_viewport_rect().size.x * 0.25 and active_touch == -1:
 			active_touch = event.index
 			origin = event.position
 			knob = origin
