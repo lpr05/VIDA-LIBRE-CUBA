@@ -11,16 +11,15 @@ var right_arm: Node3D
 var left_leg: Node3D
 var right_leg: Node3D
 var phase := 0.0
-var body: MeshInstance3D
 
 func _ready() -> void:
 	_add_capsule("Torso", Vector3(0, 1.12, 0), 0.27, 0.72, shirt_color)
 	_add_sphere("Cabeza", Vector3(0, 1.83, 0), 0.23, skin_color)
 	_add_capsule("Pelo", Vector3(0, 2.00, -0.035), 0.235, 0.18, hair_color)
 	left_arm = _limb("BrazoIzquierdo", Vector3(-0.34, 1.42, 0), skin_color)
-	right_arm = _limb("BrazoDerecho", Vector3(0.34, 1.42, 0), Color("#b87955"))
+	right_arm = _limb("BrazoDerecho", Vector3(0.34, 1.42, 0), skin_color)
 	left_leg = _limb("PiernaIzquierda", Vector3(-0.14, 0.62, 0), pants_color)
-	right_leg = _limb("PiernaDerecha", Vector3(0.14, 0.62, 0), Color("#26394d"))
+	right_leg = _limb("PiernaDerecha", Vector3(0.14, 0.62, 0), pants_color)
 
 func _add_capsule(label: String, pos: Vector3, radius: float, height: float, color: Color) -> void:
 	var mesh := CapsuleMesh.new()
