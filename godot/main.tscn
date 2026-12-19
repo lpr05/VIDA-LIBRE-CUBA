@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene load_steps=11 format=3]
 
 [ext_resource type="Script" path="res://scripts/player.gd" id="1_player"]
 [ext_resource type="Script" path="res://scripts/mobile_controls.gd" id="2_controls"]
@@ -6,6 +6,7 @@
 [ext_resource type="Script" path="res://scripts/world_simulation.gd" id="4_sim"]
 [ext_resource type="Script" path="res://scripts/game_hud.gd" id="5_hud"]
 [ext_resource type="Script" path="res://scripts/player_visual.gd" id="6_human"]
+[ext_resource type="Script" path="res://scripts/sun_cycle.gd" id="7_sun"]
 
 [sub_resource type="BoxShape3D" id="GroundShape"]
 size = Vector3(120, 1, 120)
@@ -25,6 +26,7 @@ height = 1.8
 rotation = Vector3(-0.9, -0.5, 0)
 shadow_enabled = true
 directional_shadow_max_distance = 80.0
+script = ExtResource("7_sun")
 
 [node name="Ground" type="StaticBody3D" parent="."]
 position = Vector3(0, -0.5, 0)
