@@ -42,7 +42,7 @@ script = ExtResource("4_sim")
 script = ExtResource("3_world")
 
 [node name="Player" type="CharacterBody3D" parent="."]
-position = Vector3(0, 1, 4)
+position = Vector3(0, 0.2, 4)
 script = ExtResource("1_player")
 
 [node name="Visual" type="Node3D" parent="Player"]
