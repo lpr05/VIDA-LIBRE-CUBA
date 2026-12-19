@@ -1,6 +1,6 @@
 # VIDA LIBRE: CUBA — prototipo 3D en Godot 4
 
-Este directorio contiene el prototipo técnico 3D del juego. La web de GitHub Pages no ejecuta este proyecto Godot: para jugarlo se necesita abrirlo con Godot 4 y exportar una compilación compatible.
+Este directorio contiene el prototipo técnico 3D del juego y la configuración para generar un APK Android de prueba. La web de GitHub Pages no ejecuta este proyecto Godot: para jugarlo se necesita abrirlo con Godot 4 y exportar una compilación compatible.
 
 ## Lo que ya está implementado en el código
 
