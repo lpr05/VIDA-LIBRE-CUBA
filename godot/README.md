@@ -1,13 +1,39 @@
-# VIDA LIBRE: CUBA — prototipo 3D
+# VIDA LIBRE: CUBA — prototipo 3D en Godot 4
 
-Este directorio contiene el inicio del proyecto en Godot 4, separado de la página web de prueba.
+Este directorio contiene el prototipo técnico 3D del juego. La web de GitHub Pages no ejecuta este proyecto Godot: para jugarlo se necesita abrirlo con Godot 4 y exportar una compilación compatible.
 
-## Primer prototipo
-- Cámara en tercera persona.
-- Personaje 3D controlable.
-- Joystick táctil básico en pantalla.
-- Movimiento con teclado para pruebas en ordenador.
-- Renderizador Compatibility para ampliar compatibilidad móvil.
+## Lo que ya está implementado en el código
 
-## Importante
-Este es un esqueleto técnico inicial, no el mundo abierto final ni una exportación Android/Web lista para jugar. Faltan modelos y animaciones humanas, mapa cubano, edificios transitables, vehículos, sistemas de juego, multijugador, optimización y exportaciones. Se debe abrir con Godot 4 y probar antes de publicar una compilación.
+- Cámara en tercera persona y movimiento del personaje.
+- Joystick táctil dibujado en pantalla y botón táctil de interacción.
+- Modelo humano provisional generado con mallas 3D, con movimiento de brazos y piernas al caminar/correr.
+- Primer barrio cubano generado por código: calles, aceras, casas de colores, árboles y una bodega.
+- Casas y bodega con una distribución interior sencilla, paredes con colisión y puerta animada.
+- Entrada y salida de edificios mediante el botón INTERACTUAR o la tecla E.
+- Reloj acelerado: 8 horas del juego equivalen aproximadamente a 5 minutos reales.
+- Ciclo eléctrico acordado: 3 horas de corriente y después un apagón de duración aleatoria entre 4 y 12 horas del juego.
+- Indicadores en pantalla para el día, la hora y el estado de la corriente.
+
+## Estado y limitaciones
+
+Este es un prototipo de blockout, no un juego terminado. Los edificios, el barrio y el personaje usan geometría provisional creada por código; todavía no son modelos artísticos de calidad GTA V. La entrada/salida de los edificios es una primera interacción de prueba.
+
+Aún faltan, entre otras cosas:
+- Modelos humanos de alta calidad, ropa, caras y animaciones completas.
+- Interiores detallados y variedad de edificios accesibles.
+- Vehículos, tráfico, peatones con inteligencia artificial y trabajos jugables.
+- Bodega con inventario y sistema de libreta.
+- Familia, economía, salud, envejecimiento, muerte y continuidad con los hijos.
+- Multijugador, guardado de partidas en la nube y sincronización.
+- Registro, suscripción, cobro y verificación de pagos.
+- Optimización, pruebas en dispositivos Android y exportación APK.
+
+## Cómo probarlo cuando haya acceso al editor
+
+1. Abrir Godot 4.
+2. Importar la carpeta `godot/` del repositorio.
+3. Abrir `project.godot` y ejecutar la escena principal.
+4. En ordenador: WASD para moverse, Shift para correr, ratón derecho para girar la cámara y E para interactuar.
+5. En pantalla táctil: joystick izquierdo para moverse, arrastrar el lado derecho para girar la cámara y el botón INTERACTUAR para entrar/salir.
+
+No se ha ejecutado ni validado todavía en el motor Godot; hay que probar la escena y corregir cualquier error de importación o ejecución antes de considerarla jugable.
