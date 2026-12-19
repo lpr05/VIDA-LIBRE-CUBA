@@ -49,7 +49,7 @@ func _physics_process(delta: float) -> void:
 
 func interact_nearby() -> String:
 	if active_building and is_instance_valid(active_building):
-		var result: String = active_building.interact(self)
+		var result: String = str(active_building.call("interact", self))
 		if active_building.get("occupied_player") != self:
 			active_building = null
 		return result
@@ -64,7 +64,7 @@ func interact_nearby() -> String:
 			closest = candidate
 	if closest:
 		active_building = closest
-		return closest.interact(self)
+		return str(closest.call("interact", self))
 	return "No hay ninguna puerta cerca."
 
 func _unhandled_input(event: InputEvent) -> void:
