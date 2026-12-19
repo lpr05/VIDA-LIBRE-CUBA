@@ -44,7 +44,15 @@ jobs:
       - name: Import and validate project
         run: ./Godot_v4.8-stable_linux.x86_64 --headless --editor --path godot --quit --verbose
 
+      - name: Create temporary Android debug signing key
+        run: |
+          keytool -genkeypair -v -keystore "$RUNNER_TEMP/debug.keystore" -storepass android -alias androiddebugkey -keypass android -dname "CN=Android Debug,O=Android,C=US" -keyalg RSA -keysize 2048 -validity 10000
+
       - name: Export Android debug APK
+        env:
+          GODOT_ANDROID_KEYSTORE_DEBUG_PATH: ${{ runner.temp }}/debug.keystore
+          GODOT_ANDROID_KEYSTORE_DEBUG_USER: androiddebugkey
+          GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD: android
         run: |
           mkdir -p godot/builds
           ./Godot_v4.8-stable_linux.x86_64 --headless --path godot --export-debug Android builds/VIDA-LIBRE-CUBA-debug.apk --verbose
