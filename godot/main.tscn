@@ -13,6 +13,10 @@ size = Vector3(120, 1, 120)
 radius = 0.38
 height = 1.8
 
+[sub_resource type="CapsuleShape3D" id="PlayerShape"]
+radius = 0.38
+height = 1.8
+
 [node name="VidaLibreCuba" type="Node3D"]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
@@ -41,7 +45,7 @@ mesh = SubResource("PlayerMesh")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Player"]
 position = Vector3(0, 0.9, 0)
-shape = CapsuleShape3D.new()
+shape = SubResource("PlayerShape")
 
 [node name="CameraPivot" type="Node3D" parent="Player"]
 position = Vector3(0, 1.5, 0)
