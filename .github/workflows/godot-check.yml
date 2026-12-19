@@ -22,4 +22,4 @@ jobs:
           chmod +x Godot_v4.8-stable_linux.x86_64
       - name: Import project and parse scripts
         run: |
-          ./Godot_v4.8-stable_linux.x86_64 --headless --editor --path godot --quit
+          ./Godot_v4.8-stable_linux.x86_64 --headless --editor --path godot --quit --verbose
