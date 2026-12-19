@@ -1,7 +1,7 @@
 extends CharacterBody3D
 ## Lightweight pedestrian that walks a short loop around the neighborhood.
 
-@export var patrol_points: Array[Vector3] = []
+@export var patrol_points: Array = []
 @export var walk_speed := 1.25
 @export var gravity := 22.0
 var target_index := 0
@@ -21,7 +21,7 @@ func _physics_process(delta: float) -> void:
 		return
 	if patrol_points.is_empty():
 		return
-	var target := patrol_points[target_index]
+	var target: Vector3 = patrol_points[target_index]
 	var direction := target - global_position
 	direction.y = 0.0
 	if direction.length() < 0.7:
