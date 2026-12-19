@@ -1,6 +1,11 @@
 extends Node3D
 ## Procedural low-poly human placeholder. Replace with a rigged character asset later.
 
+@export var shirt_color := Color("#426b8b")
+@export var pants_color := Color("#26394d")
+@export var skin_color := Color("#b87955")
+@export var hair_color := Color("#292522")
+
 var left_arm: Node3D
 var right_arm: Node3D
 var left_leg: Node3D
@@ -9,12 +14,12 @@ var phase := 0.0
 var body: MeshInstance3D
 
 func _ready() -> void:
-	_add_capsule("Torso", Vector3(0, 1.12, 0), 0.27, 0.72, Color("#426b8b"))
-	_add_sphere("Cabeza", Vector3(0, 1.83, 0), 0.23, Color("#b87955"))
-	_add_capsule("Pelo", Vector3(0, 2.00, -0.035), 0.235, 0.18, Color("#292522"))
-	left_arm = _limb("BrazoIzquierdo", Vector3(-0.34, 1.42, 0), Color("#b87955"))
+	_add_capsule("Torso", Vector3(0, 1.12, 0), 0.27, 0.72, shirt_color)
+	_add_sphere("Cabeza", Vector3(0, 1.83, 0), 0.23, skin_color)
+	_add_capsule("Pelo", Vector3(0, 2.00, -0.035), 0.235, 0.18, hair_color)
+	left_arm = _limb("BrazoIzquierdo", Vector3(-0.34, 1.42, 0), skin_color)
 	right_arm = _limb("BrazoDerecho", Vector3(0.34, 1.42, 0), Color("#b87955"))
-	left_leg = _limb("PiernaIzquierda", Vector3(-0.14, 0.62, 0), Color("#26394d"))
+	left_leg = _limb("PiernaIzquierda", Vector3(-0.14, 0.62, 0), pants_color)
 	right_leg = _limb("PiernaDerecha", Vector3(0.14, 0.62, 0), Color("#26394d"))
 
 func _add_capsule(label: String, pos: Vector3, radius: float, height: float, color: Color) -> void:
