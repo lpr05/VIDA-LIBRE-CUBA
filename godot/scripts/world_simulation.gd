@@ -1,11 +1,14 @@
 extends Node
-## 8 in-game work hours pass in about 5 real minutes.
+## Game time: 8 in-game work hours take about 5 real minutes.
+## Electricity cycle: 3 in-game hours on, followed by a 4–12 hour blackout.
 signal clock_changed(day: int, hour: int, minute: int, power_on: bool)
 
-const GAME_MINUTES_PER_REAL_SECOND := 96.0
+const GAME_MINUTES_PER_REAL_SECOND := 1.6
+const POWER_ON_DURATION := 3 * 60
 var world_day := 1
 var world_minutes := 8 * 60
 var power_on := true
+var power_minutes_left := POWER_ON_DURATION
 var outage_minutes_left := 0
 var _minute_accumulator := 0.0
 
@@ -17,20 +20,22 @@ func _process(delta: float) -> void:
 
 func _tick_minute() -> void:
 	world_minutes += 1
-	if outage_minutes_left > 0:
+	if power_on:
+		power_minutes_left -= 1
+		if power_minutes_left <= 0:
+			_start_outage()
+	else:
 		outage_minutes_left -= 1
-		if outage_minutes_left == 0:
+		if outage_minutes_left <= 0:
 			power_on = true
+			power_minutes_left = POWER_ON_DURATION
+
 	if world_minutes >= 1440:
 		world_minutes = 0
 		world_day += 1
-		_start_daily_outage()
-	if world_minutes == 8 * 60 and outage_minutes_left == 0 and randf() < 0.65:
-		_start_daily_outage()
 	clock_changed.emit(world_day, int(world_minutes / 60), world_minutes % 60, power_on)
 
-func _start_daily_outage() -> void:
-	# Outages last 4–12 in-game hours, matching the agreed Cuba-inspired world rules.
+func _start_outage() -> void:
 	outage_minutes_left = randi_range(4 * 60, 12 * 60)
 	power_on = false
 
