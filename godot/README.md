@@ -16,7 +16,7 @@ Este directorio contiene el prototipo técnico 3D del juego. La web de GitHub Pa
 
 ## Estado y limitaciones
 
-Este es un prototipo de blockout, no un juego terminado. Los edificios, el barrio y el personaje usan geometría provisional creada por código; todavía no son modelos artísticos de calidad GTA V. La entrada/salida de los edificios es una primera interacción de prueba.
+Este es un prototipo de blockout, no un juego terminado. La validación automática de Godot comprueba la importación de scripts y arranca la escena principal en modo headless. Los edificios, el barrio y el personaje usan geometría provisional creada por código; todavía no son modelos artísticos de calidad GTA V. La entrada/salida de los edificios es una primera interacción de prueba.
 
 Aún faltan, entre otras cosas:
 - Modelos humanos de alta calidad, ropa, caras y animaciones completas.
