@@ -12,6 +12,9 @@ var mobile_running := false
 
 func _ready() -> void:
 	add_to_group("player_character")
+	call_deferred("_bind_mobile_controls")
+
+func _bind_mobile_controls() -> void:
 	mobile_controls = get_tree().get_first_node_in_group("mobile_controls")
 
 func _physics_process(delta: float) -> void:
