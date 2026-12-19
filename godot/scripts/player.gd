@@ -7,6 +7,7 @@ extends CharacterBody3D
 @onready var camera_pivot: Node3D = $CameraPivot
 @onready var visual: Node3D = $Visual
 var mobile_controls: Control
+var active_building: Node3D
 
 func _ready() -> void:
 	mobile_controls = get_tree().get_first_node_in_group("mobile_controls")
@@ -27,8 +28,8 @@ func _physics_process(delta: float) -> void:
 	forward = forward.normalized()
 	right = right.normalized()
 	var direction := (right * input_vector.x + forward * input_vector.y).normalized()
-
-	var speed := run_speed if Input.is_action_pressed("run") else walk_speed
+	var running := Input.is_action_pressed("run")
+	var speed := run_speed if running else walk_speed
 	if direction.length() > 0.05:
 		velocity.x = move_toward(velocity.x, direction.x * speed, acceleration * delta)
 		velocity.z = move_toward(velocity.z, direction.z * speed, acceleration * delta)
@@ -42,9 +43,33 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity.y = 0.0
 	move_and_slide()
+	if visual.has_method("animate_motion"):
+		visual.animate_motion(direction.length() > 0.05, delta, running)
+
+func interact_nearby() -> String:
+	if active_building and is_instance_valid(active_building):
+		var result: String = active_building.interact(self)
+		if active_building.get("occupied_player") != self:
+			active_building = null
+		return result
+	var closest: Node3D
+	var closest_distance := 4.5
+	for candidate in get_tree().get_nodes_in_group("enterable_buildings"):
+		if not is_instance_valid(candidate):
+			continue
+		var distance: float = global_position.distance_to(candidate.global_position)
+		if distance < closest_distance:
+			closest_distance = distance
+			closest = candidate
+	if closest:
+		active_building = closest
+		return closest.interact(self)
+	return "No hay ninguna puerta cerca."
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventScreenDrag and event.position.x > get_viewport().size.x * 0.4:
+	if event.is_action_pressed("interact"):
+		interact_nearby()
+	elif event is InputEventScreenDrag and event.position.x > get_viewport().size.x * 0.4:
 		camera_pivot.rotate_y(-event.relative.x * 0.005)
 		camera_pivot.rotation.x = clamp(camera_pivot.rotation.x - event.relative.y * 0.003, -0.8, 0.25)
 	elif event is InputEventMouseMotion and Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT):
