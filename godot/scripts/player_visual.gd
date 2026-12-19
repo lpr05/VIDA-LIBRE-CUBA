@@ -1,5 +1,6 @@
 extends Node3D
-## Procedural low-poly human placeholder. Replace with a rigged character asset later.
+## Modelo humano provisional con proporciones mas naturales y ropa separada.
+## El personaje final con rostro y animacion realistas requiere un modelo 3D riggeado.
 
 @export var shirt_color := Color("#426b8b")
 @export var pants_color := Color("#26394d")
@@ -13,13 +14,26 @@ var right_leg: Node3D
 var phase := 0.0
 
 func _ready() -> void:
-	_add_capsule("Torso", Vector3(0, 1.12, 0), 0.27, 0.72, shirt_color)
-	_add_sphere("Cabeza", Vector3(0, 1.83, 0), 0.23, skin_color)
-	_add_capsule("Pelo", Vector3(0, 2.00, -0.035), 0.235, 0.18, hair_color)
-	left_arm = _limb("BrazoIzquierdo", Vector3(-0.34, 1.42, 0), skin_color)
-	right_arm = _limb("BrazoDerecho", Vector3(0.34, 1.42, 0), skin_color)
-	left_leg = _limb("PiernaIzquierda", Vector3(-0.14, 0.62, 0), pants_color)
-	right_leg = _limb("PiernaDerecha", Vector3(0.14, 0.62, 0), pants_color)
+	_add_capsule("Torso_camiseta", Vector3(0, 1.18, 0), 0.29, 0.78, shirt_color)
+	_add_capsule("Cuello", Vector3(0, 1.68, 0), 0.105, 0.22, skin_color)
+	_add_sphere("Cabeza", Vector3(0, 1.91, 0), Vector3(0.235, 0.29, 0.22), skin_color)
+	_add_sphere("Pelo", Vector3(0, 2.105, -0.025), Vector3(0.245, 0.14, 0.235), hair_color)
+	_add_sphere("Oreja_izquierda", Vector3(-0.235, 1.92, 0), Vector3(0.055, 0.085, 0.045), skin_color)
+	_add_sphere("Oreja_derecha", Vector3(0.235, 1.92, 0), Vector3(0.055, 0.085, 0.045), skin_color)
+	_add_sphere("Nariz", Vector3(0, 1.91, 0.215), Vector3(0.045, 0.065, 0.07), skin_color)
+	_add_capsule("Pierna_pantalon_izq", Vector3(-0.14, 0.62, 0), 0.135, 0.78, pants_color)
+	_add_capsule("Pierna_pantalon_der", Vector3(0.14, 0.62, 0), 0.135, 0.78, pants_color)
+	_add_box("Zapato_izquierdo", Vector3(-0.14, 0.12, 0.09), Vector3(0.25, 0.18, 0.42), Color("#242321"))
+	_add_box("Zapato_derecho", Vector3(0.14, 0.12, 0.09), Vector3(0.25, 0.18, 0.42), Color("#242321"))
+	left_arm = _limb("BrazoIzquierdo", Vector3(-0.34, 1.43, 0), skin_color)
+	right_arm = _limb("BrazoDerecho", Vector3(0.34, 1.43, 0), skin_color)
+	_add_capsule("Manga_izquierda", Vector3(-0.34, 1.48, 0), 0.13, 0.32, shirt_color)
+	_add_capsule("Manga_derecha", Vector3(0.34, 1.48, 0), 0.13, 0.32, shirt_color)
+
+func _add_box(label: String, pos: Vector3, size: Vector3, color: Color) -> void:
+	var mesh := BoxMesh.new()
+	mesh.size = size
+	_add_mesh(label, pos, mesh, color)
 
 func _add_capsule(label: String, pos: Vector3, radius: float, height: float, color: Color) -> void:
 	var mesh := CapsuleMesh.new()
@@ -27,11 +41,12 @@ func _add_capsule(label: String, pos: Vector3, radius: float, height: float, col
 	mesh.height = height
 	_add_mesh(label, pos, mesh, color)
 
-func _add_sphere(label: String, pos: Vector3, radius: float, color: Color) -> void:
+func _add_sphere(label: String, pos: Vector3, dimensions: Vector3, color: Color) -> void:
 	var mesh := SphereMesh.new()
-	mesh.radius = radius
-	mesh.height = radius * 2.0
-	_add_mesh(label, pos, mesh, color)
+	mesh.radius = 1.0
+	mesh.height = 2.0
+	var item := _add_mesh(label, pos, mesh, color)
+	item.scale = dimensions
 
 func _add_mesh(label: String, pos: Vector3, mesh: Mesh, color: Color) -> MeshInstance3D:
 	var item := MeshInstance3D.new()
@@ -40,7 +55,7 @@ func _add_mesh(label: String, pos: Vector3, mesh: Mesh, color: Color) -> MeshIns
 	item.mesh = mesh
 	var material := StandardMaterial3D.new()
 	material.albedo_color = color
-	material.roughness = 0.9
+	material.roughness = 0.82
 	item.material_override = material
 	add_child(item)
 	return item
@@ -52,15 +67,19 @@ func _limb(label: String, pos: Vector3, color: Color) -> Node3D:
 	add_child(pivot)
 	var mesh := CapsuleMesh.new()
 	mesh.radius = 0.105
-	mesh.height = 0.72
+	mesh.height = 0.68
 	var item := MeshInstance3D.new()
 	item.mesh = mesh
-	item.position.y = -0.30
-	var material := StandardMaterial3D.new()
-	material.albedo_color = color
-	item.material_override = material
+	item.position.y = -0.31
+	item.material_override = _material(color)
 	pivot.add_child(item)
 	return pivot
+
+func _material(color: Color) -> StandardMaterial3D:
+	var m := StandardMaterial3D.new()
+	m.albedo_color = color
+	m.roughness = 0.85
+	return m
 
 func animate_motion(moving: bool, delta: float, running: bool) -> void:
 	if moving:
@@ -68,12 +87,8 @@ func animate_motion(moving: bool, delta: float, running: bool) -> void:
 		var swing := sin(phase) * (0.72 if running else 0.48)
 		left_arm.rotation.x = swing
 		right_arm.rotation.x = -swing
-		left_leg.rotation.x = -swing
-		right_leg.rotation.x = swing
-		position.y = abs(sin(phase * 2.0)) * (0.07 if running else 0.025)
+		position.y = abs(sin(phase * 2.0)) * (0.055 if running else 0.02)
 	else:
 		left_arm.rotation.x = move_toward(left_arm.rotation.x, 0.0, delta * 5.0)
 		right_arm.rotation.x = move_toward(right_arm.rotation.x, 0.0, delta * 5.0)
-		left_leg.rotation.x = move_toward(left_leg.rotation.x, 0.0, delta * 5.0)
-		right_leg.rotation.x = move_toward(right_leg.rotation.x, 0.0, delta * 5.0)
 		position.y = move_toward(position.y, 0.0, delta * 0.2)
