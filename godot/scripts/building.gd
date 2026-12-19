@@ -10,6 +10,9 @@ var is_open := false
 
 func _ready() -> void:
 	add_to_group("enterable_buildings")
+	call_deferred("_find_door")
+
+func _find_door() -> void:
 	door = get_node_or_null(door_path) as Node3D
 
 func interact(player: Node3D) -> String:
