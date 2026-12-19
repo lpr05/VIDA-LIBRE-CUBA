@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/player.gd" id="1_player"]
 [ext_resource type="Script" path="res://scripts/mobile_controls.gd" id="2_controls"]
+[ext_resource type="Script" path="res://scripts/world_builder.gd" id="3_world"]
 
 [sub_resource type="BoxShape3D" id="GroundShape"]
 size = Vector3(120, 1, 120)
@@ -34,6 +35,9 @@ shape = SubResource("GroundShape")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Ground"]
 mesh = SubResource("GroundMesh")
+
+[node name="Neighborhood" type="Node3D" parent="."]
+script = ExtResource("3_world")
 
 [node name="Player" type="CharacterBody3D" parent="."]
 position = Vector3(0, 1, 4)
