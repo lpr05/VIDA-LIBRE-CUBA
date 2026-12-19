@@ -10,7 +10,7 @@ Este directorio contiene el prototipo técnico 3D del juego. La web de GitHub Pa
 - Primer barrio cubano generado por código: calles, aceras, casas de colores, árboles, una bodega y vecinos que caminan por rutas.
 - Casas y bodega con una distribución interior sencilla, paredes con colisión y puerta animada.
 - Entrada y salida de edificios mediante el botón INTERACTUAR o la tecla E.
-- Reloj acelerado: 8 horas del juego equivalen aproximadamente a 5 minutos reales.
+- Reloj acelerado: 8 horas del juego equivalen aproximadamente a 5 minutos reales.\n- Ciclo de día y noche con orientación, intensidad y color de la luz solar ajustados a la hora.
 - Ciclo eléctrico acordado: 3 horas de corriente y después un apagón de duración aleatoria entre 4 y 12 horas del juego.
 - Indicadores en pantalla para el día, la hora y el estado de la corriente.
 
