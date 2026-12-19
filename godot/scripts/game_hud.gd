@@ -5,6 +5,7 @@ var clock_label: Label
 var power_label: Label
 var message_label: Label
 var interact_button: Button
+var run_button: Button
 var simulation: Node
 var player: Node3D
 
@@ -44,11 +45,31 @@ func _ready() -> void:
 	add_child(interact_button)
 	interact_button.pressed.connect(_on_interact_pressed)
 
+	run_button = Button.new()
+	run_button.text = "CORRER"
+	run_button.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
+	run_button.offset_left = 215
+	run_button.offset_top = -92
+	run_button.offset_right = 365
+	run_button.offset_bottom = -28
+	run_button.add_theme_font_size_override("font_size", 18)
+	add_child(run_button)
+	run_button.button_down.connect(_on_run_pressed)
+	run_button.button_up.connect(_on_run_released)
+
 	player = get_tree().current_scene.get_node_or_null("Player")
 	simulation = get_tree().current_scene.get_node_or_null("WorldSimulation")
 	if simulation:
 		simulation.clock_changed.connect(_on_clock_changed)
 		_refresh(simulation.world_day, int(simulation.world_minutes / 60), simulation.world_minutes % 60, simulation.power_on)
+
+func _on_run_pressed() -> void:
+	if player and player.has_method("set_mobile_running"):
+		player.set_mobile_running(true)
+
+func _on_run_released() -> void:
+	if player and player.has_method("set_mobile_running"):
+		player.set_mobile_running(false)
 
 func _on_interact_pressed() -> void:
 	if player and player.has_method("interact_nearby"):
