@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101b1a">
+  <meta name="description" content="VIDA LIBRE: CUBA — construye tu vida en una Cuba viva y dinámica.">
+  <title>VIDA LIBRE: CUBA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar"><a class="brand" href="#"><span class="brand-mark">V</span><span>VIDA LIBRE<small>CUBA</small></span></a><span class="online"><i></i> MUNDO EN LÍNEA</span></header>
+  <main>
+    <section id="welcome" class="hero">
+      <div class="hero-copy"><p class="eyebrow">TU HISTORIA. TUS DECISIONES. TU CUBA.</p><h1>La vida no viene<br>con <em>instrucciones.</em></h1><p class="lead">Empieza desde cero. Trabaja, crea tu hogar, conoce gente y decide qué camino tomar en una Cuba que nunca se queda quieta.</p><div class="hero-points"><span>✦ Mundo dinámico</span><span>✦ Tu partida se guarda</span><span>✦ Una vida, miles de caminos</span></div></div>
+      <div class="auth-card">
+        <div class="auth-heading"><span class="eyebrow">ENTRA A TU MUNDO</span><h2 id="authTitle">Comienza tu vida</h2><p id="authHint">Crea tu cuenta para guardar tu historia.</p></div>
+        <form id="authForm">
+          <label>Correo electrónico<input id="email" type="email" autocomplete="email" placeholder="tunombre@correo.com" required></label>
+          <label>Contraseña<input id="password" type="password" autocomplete="current-password" minlength="6" placeholder="Mínimo 6 caracteres" required></label>
+          <button class="primary-btn" id="authSubmit" type="submit">Crear cuenta <span>→</span></button>
+        </form>
+        <p class="auth-switch" id="authSwitch">¿Ya tienes cuenta? <button id="toggleAuth" type="button">Inicia sesión</button></p>
+        <p class="fine-print">Primera versión de prueba · Acceso por internet</p>
+      </div>
+    </section>
+    <section id="character" class="panel hidden">
+      <div class="section-kicker">CAPÍTULO 01 · EL COMIENZO</div><h2>Tu vida empieza hoy.</h2><p class="muted">Tienes 18 años. El resto de tu historia lo decides tú.</p>
+      <form id="characterForm" class="character-form">
+        <label>¿Cómo se llamará tu personaje?<input id="characterName" maxlength="24" placeholder="Nombre del personaje" required></label>
+        <label>Identidad<select id="gender"><option value="Mujer">Mujer</option><option value="Hombre">Hombre</option><option value="Otro">Otro</option></select></label>
+        <label>¿En qué zona de Cuba comienza?<select id="region"><option>La Habana</option><option>Artemisa</option><option>Mayabeque</option><option>Matanzas</option><option>Villa Clara</option><option>Cienfuegos</option><option>Sancti Spíritus</option><option>Ciego de Ávila</option><option>Camagüey</option><option>Las Tunas</option><option>Holguín</option><option>Granma</option><option>Santiago de Cuba</option><option>Guantánamo</option><option>Isla de la Juventud</option><option>Pinar del Río</option></select></label>
+        <button class="primary-btn" type="submit">Crear mi personaje <span>→</span></button>
+      </form>
+    </section>
+    <section id="game" class="game hidden">
+      <div class="game-head"><div><div class="section-kicker">TU HISTORIA ESTÁ EN MARCHA</div><h2 id="playerName">Tu personaje</h2><p class="muted" id="playerMeta">18 años · La Habana</p></div><button id="signOut" class="quiet-btn">Salir</button></div>
+      <div class="stats-grid">
+        <article class="stat"><span>EDAD</span><strong id="ageStat">18</strong><small>años</small></article>
+        <article class="stat"><span>DINERO</span><strong id="moneyStat">0</strong><small>CUP</small></article>
+        <article class="stat"><span>SALUD</span><strong id="healthStat">100%</strong><small>estado físico</small></article>
+        <article class="stat"><span>ENERGÍA</span><strong id="energyStat">100%</strong><small>descanso</small></article>
+      </div>
+      <div class="world-card"><div class="world-top"><div><span class="live-dot"></span> ESTADO DEL PAÍS</div><span id="clock">DÍA 1 · 08:00</span></div><h3 id="worldHeadline">Un nuevo día comienza.</h3><p id="worldDescription">La ciudad despierta. Hay mucho por hacer y tu historia apenas comienza.</p><div class="world-facts"><span>⚡ Electricidad: <b id="powerState">Servicio disponible</b></span><span>📍 <b id="locationLabel">La Habana</b></span></div></div>
+      <div class="actions"><h3>¿Qué quieres hacer?</h3><div class="action-grid"><button class="action-card" data-action="work"><span>🧰</span><b>Buscar trabajo</b><small>Gana dinero y experiencia</small></button><button class="action-card" data-action="rest"><span>🛏️</span><b>Descansar</b><small>Recupera energía</small></button><button class="action-card" data-action="explore"><span>🚶</span><b>Explorar la zona</b><small>Descubre tu entorno</small></button><button class="action-card" data-action="shop"><span>🛒</span><b>Ir a la bodega</b><small>Busca productos básicos</small></button></div></div>
+      <div class="bottom-row"><p id="gameMessage" role="status">Tu partida se guarda en la nube.</p><button id="saveNow" class="quiet-btn">Guardar ahora ↗</button></div>
+    </section>
+  </main>
+  <footer><span>VIDA LIBRE: CUBA</span><span>Una vida. Tus reglas.</span></footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="app.js"></script>
+</body></html>
