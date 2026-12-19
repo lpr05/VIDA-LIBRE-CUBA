@@ -116,7 +116,7 @@ func _build_bodega(pos: Vector3) -> void:
 	shop.add_child(hinge)
 	_box(hinge, "Puerta", Vector3(0.68, 0, 0), Vector3(1.36, 2.5, 0.12), Color("#5a392b"))
 	shop.set("door_path", NodePath("DoorPivot"))
-	shop.set("interior_position", shop.global_position + Vector3(0, 1.0, 0))
+	shop.set("interior_position", shop.global_position + Vector3(0, 0.2, 0))
 	shop.set("exit_position", shop.global_position + Vector3(0, 0.2, 6.0))
 	_box(shop, "Mostrador", Vector3(0, 1.0, 2.2), Vector3(5, 1.5, 0.5), Color("#76513b"))
 	_box(shop, "Letrero", Vector3(0, 5.0, 4.18), Vector3(5.5, 0.8, 0.15), Color("#f0dfb4"))
@@ -148,7 +148,6 @@ func _build_pedestrians() -> void:
 		pedestrian.name = "Vecino_%02d" % (i + 1)
 		pedestrian.position = routes[i][0]
 		pedestrian.set_script(load("res://scripts/pedestrian.gd"))
-		add_child(pedestrian)
 		pedestrian.set("patrol_points", routes[i])
 		var visual := Node3D.new()
 		visual.name = "Visual"
@@ -162,3 +161,4 @@ func _build_pedestrians() -> void:
 		shape.height = 1.8
 		collision.shape = shape
 		pedestrian.add_child(collision)
+		add_child(pedestrian)
