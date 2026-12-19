@@ -88,8 +88,8 @@ func _build_block(center: Vector3, seed: int) -> void:
 		house.add_child(hinge)
 		_box(hinge, "Puerta", Vector3(0.68, 0, 0), Vector3(1.36, 2.5, 0.12), Color("#5a392b"))
 		house.set("door_path", NodePath("DoorPivot"))
-		house.set("interior_position", house.global_position + Vector3(0, 1.0, 0))
-		house.set("exit_position", house.global_position + Vector3(0, 1.0, depth / 2.0 + 2.0))
+		house.set("interior_position", house.global_position + Vector3(0, 0.2, 0))
+		house.set("exit_position", house.global_position + Vector3(0, 0.2, depth / 2.0 + 2.0))
 		for window_x in [-2.5, 2.5]:
 			_box(house, "Ventana", Vector3(window_x, 2.7, depth / 2.0 + 0.15), Vector3(1.45, 1.2, 0.08), Color("#6f9eaa"))
 		_box(house, "Mesa", Vector3(1.7, 0.9, -1.2), Vector3(1.5, 0.12, 0.9), Color("#76513b"))
@@ -116,7 +116,7 @@ func _build_bodega(pos: Vector3) -> void:
 	_box(hinge, "Puerta", Vector3(0.68, 0, 0), Vector3(1.36, 2.5, 0.12), Color("#5a392b"))
 	shop.set("door_path", NodePath("DoorPivot"))
 	shop.set("interior_position", shop.global_position + Vector3(0, 1.0, 0))
-	shop.set("exit_position", shop.global_position + Vector3(0, 1.0, 6.0))
+	shop.set("exit_position", shop.global_position + Vector3(0, 0.2, 6.0))
 	_box(shop, "Mostrador", Vector3(0, 1.0, 2.2), Vector3(5, 1.5, 0.5), Color("#76513b"))
 	_box(shop, "Letrero", Vector3(0, 5.0, 4.18), Vector3(5.5, 0.8, 0.15), Color("#f0dfb4"))
 
