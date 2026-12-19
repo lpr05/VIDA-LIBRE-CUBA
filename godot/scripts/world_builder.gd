@@ -137,6 +137,8 @@ func _build_trees() -> void:
 		tree.add_child(leaves)
 
 func _build_pedestrians() -> void:
+	var shirt_colors := [Color("#b34e42"), Color("#3c7894"), Color("#a58a43"), Color("#567a50")]
+	var skin_colors := [Color("#9b6247"), Color("#c58a65"), Color("#714b39"), Color("#d19b73")]
 	var routes := [
 		[Vector3(-5, 0.2, -7), Vector3(5, 0.2, -7), Vector3(5, 0.2, 7), Vector3(-5, 0.2, 7)],
 		[Vector3(-7, 0.2, 5), Vector3(-7, 0.2, -5), Vector3(7, 0.2, -5), Vector3(7, 0.2, 5)],
@@ -153,6 +155,8 @@ func _build_pedestrians() -> void:
 		visual.name = "Visual"
 		visual.set_script(load("res://scripts/player_visual.gd"))
 		visual.scale = Vector3(0.88, 0.88, 0.88)
+		visual.set("shirt_color", shirt_colors[i])
+		visual.set("skin_color", skin_colors[i])
 		pedestrian.add_child(visual)
 		var collision := CollisionShape3D.new()
 		collision.position = Vector3(0, 0.9, 0)
