@@ -23,3 +23,6 @@ jobs:
       - name: Import project and parse scripts
         run: |
           ./Godot_v4.8-stable_linux.x86_64 --headless --editor --path godot --quit --verbose
+      - name: Start main scene smoke test
+        run: |
+          ./Godot_v4.8-stable_linux.x86_64 --headless --path godot --quit-after 30 --verbose
