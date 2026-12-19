@@ -15,6 +15,7 @@ func _ready() -> void:
 	_build_block(Vector3(23, 0, 23), 3)
 	_build_bodega(Vector3(0, 0, -22))
 	_build_trees()
+	_build_pedestrians()
 
 func _mat(color: Color) -> StandardMaterial3D:
 	var material := StandardMaterial3D.new()
@@ -134,3 +135,30 @@ func _build_trees() -> void:
 		leaves.position = Vector3(0, 4, 0)
 		leaves.material_override = _mat(Color("#47734a"))
 		tree.add_child(leaves)
+
+func _build_pedestrians() -> void:
+	var routes := [
+		[Vector3(-5, 0.2, -7), Vector3(5, 0.2, -7), Vector3(5, 0.2, 7), Vector3(-5, 0.2, 7)],
+		[Vector3(-7, 0.2, 5), Vector3(-7, 0.2, -5), Vector3(7, 0.2, -5), Vector3(7, 0.2, 5)],
+		[Vector3(-34, 0.2, -8), Vector3(-34, 0.2, 8)],
+		[Vector3(34, 0.2, 8), Vector3(34, 0.2, -8)]
+	]
+	for i in range(routes.size()):
+		var pedestrian := CharacterBody3D.new()
+		pedestrian.name = "Vecino_%02d" % (i + 1)
+		pedestrian.position = routes[i][0]
+		pedestrian.set_script(load("res://scripts/pedestrian.gd"))
+		add_child(pedestrian)
+		pedestrian.set("patrol_points", routes[i])
+		var visual := Node3D.new()
+		visual.name = "Visual"
+		visual.set_script(load("res://scripts/player_visual.gd"))
+		visual.scale = Vector3(0.88, 0.88, 0.88)
+		pedestrian.add_child(visual)
+		var collision := CollisionShape3D.new()
+		collision.position = Vector3(0, 0.9, 0)
+		var shape := CapsuleShape3D.new()
+		shape.radius = 0.3
+		shape.height = 1.8
+		collision.shape = shape
+		pedestrian.add_child(collision)
