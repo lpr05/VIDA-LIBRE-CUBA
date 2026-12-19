@@ -5,16 +5,13 @@
 [ext_resource type="Script" path="res://scripts/world_builder.gd" id="3_world"]
 [ext_resource type="Script" path="res://scripts/world_simulation.gd" id="4_sim"]
 [ext_resource type="Script" path="res://scripts/game_hud.gd" id="5_hud"]
+[ext_resource type="Script" path="res://scripts/player_visual.gd" id="6_human"]
 
 [sub_resource type="BoxShape3D" id="GroundShape"]
 size = Vector3(120, 1, 120)
 
 [sub_resource type="BoxMesh" id="GroundMesh"]
 size = Vector3(120, 1, 120)
-
-[sub_resource type="CapsuleMesh" id="PlayerMesh"]
-radius = 0.38
-height = 1.8
 
 [sub_resource type="CapsuleShape3D" id="PlayerShape"]
 radius = 0.38
@@ -48,9 +45,8 @@ script = ExtResource("3_world")
 position = Vector3(0, 1, 4)
 script = ExtResource("1_player")
 
-[node name="Visual" type="MeshInstance3D" parent="Player"]
-position = Vector3(0, 0.9, 0)
-mesh = SubResource("PlayerMesh")
+[node name="Visual" type="Node3D" parent="Player"]
+script = ExtResource("6_human")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Player"]
 position = Vector3(0, 0.9, 0)
