@@ -1,9 +1,10 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=10 format=3]
 
 [ext_resource type="Script" path="res://scripts/player.gd" id="1_player"]
 [ext_resource type="Script" path="res://scripts/mobile_controls.gd" id="2_controls"]
 [ext_resource type="Script" path="res://scripts/world_builder.gd" id="3_world"]
 [ext_resource type="Script" path="res://scripts/world_simulation.gd" id="4_sim"]
+[ext_resource type="Script" path="res://scripts/game_hud.gd" id="5_hud"]
 
 [sub_resource type="BoxShape3D" id="GroundShape"]
 size = Vector3(120, 1, 120)
@@ -73,3 +74,6 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 1
 script = ExtResource("2_controls")
+
+[node name="GameHUD" type="CanvasLayer" parent="."]
+script = ExtResource("5_hud")
