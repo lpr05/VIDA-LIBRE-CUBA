@@ -74,7 +74,7 @@ func _build_block(center: Vector3, seed: int) -> void:
 		add_child(house)
 		var facade_color: Color = HOUSE_COLORS[(seed + i) % HOUSE_COLORS.size()]
 		# Floor and a simple interior layout.
-		_box(house, "PisoInterior", Vector3(0, 0.12, 0), Vector3(width - 0.3, 0.24, depth - 0.3), Color("#b9a58a"))
+		_solid_wall(house, "PisoInterior", Vector3(0, 0.12, 0), Vector3(width - 0.3, 0.24, depth - 0.3), Color("#b9a58a"))
 		_solid_wall(house, "ParedTrasera", Vector3(0, height / 2.0, -depth / 2.0), Vector3(width, height, 0.25), facade_color)
 		_solid_wall(house, "ParedIzquierda", Vector3(-width / 2.0, height / 2.0, 0), Vector3(0.25, height, depth), facade_color)
 		_solid_wall(house, "ParedDerecha", Vector3(width / 2.0, height / 2.0, 0), Vector3(0.25, height, depth), facade_color)
@@ -102,7 +102,7 @@ func _build_bodega(pos: Vector3) -> void:
 	shop.position = pos
 	shop.set_script(load("res://scripts/building.gd"))
 	add_child(shop)
-	_box(shop, "Piso", Vector3(0, 0.12, 0), Vector3(9.5, 0.24, 7.5), Color("#b9a58a"))
+	_solid_wall(shop, "Piso", Vector3(0, 0.12, 0), Vector3(9.5, 0.24, 7.5), Color("#b9a58a"))
 	var wall_color := Color("#d9c49b")
 	_solid_wall(shop, "ParedTrasera", Vector3(0, 3, -4), Vector3(10, 6, 0.25), wall_color)
 	_solid_wall(shop, "ParedIzquierda", Vector3(-5, 3, 0), Vector3(0.25, 6, 8), wall_color)
