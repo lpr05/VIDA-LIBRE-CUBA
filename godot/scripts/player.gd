@@ -8,8 +8,10 @@ extends CharacterBody3D
 @onready var visual: Node3D = $Visual
 var mobile_controls: Control
 var active_building: Node3D
+var mobile_running := false
 
 func _ready() -> void:
+	add_to_group("player_character")
 	mobile_controls = get_tree().get_first_node_in_group("mobile_controls")
 
 func _physics_process(delta: float) -> void:
@@ -29,7 +31,7 @@ func _physics_process(delta: float) -> void:
 	forward = forward.normalized()
 	right = right.normalized()
 	var direction := (right * input_vector.x + forward * input_vector.y).normalized()
-	var running := Input.is_action_pressed("run")
+	var running := Input.is_action_pressed("run") or mobile_running
 	var speed := run_speed if running else walk_speed
 	if direction.length() > 0.05:
 		velocity.x = move_toward(velocity.x, direction.x * speed, acceleration * delta)
@@ -46,6 +48,13 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	if visual.has_method("animate_motion"):
 		visual.animate_motion(direction.length() > 0.05, delta, running)
+
+func set_mobile_running(enabled: bool) -> void:
+	mobile_running = enabled
+
+func rotate_camera(relative: Vector2) -> void:
+	camera_pivot.rotate_y(-relative.x * 0.005)
+	camera_pivot.rotation.x = clamp(camera_pivot.rotation.x - relative.y * 0.003, -0.8, 0.25)
 
 func interact_nearby() -> String:
 	if active_building and is_instance_valid(active_building):
