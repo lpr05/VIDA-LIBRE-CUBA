@@ -1,5 +1,5 @@
 extends DirectionalLight3D
-## Sun direction and intensity follow the accelerated in-game clock.
+## Sun direction and intensity follow the accelerated in-game clock.\n## This remains deliberately lightweight for Android Compatibility rendering.
 
 @export var simulation_path: NodePath = NodePath("../WorldSimulation")
 var simulation: Node
