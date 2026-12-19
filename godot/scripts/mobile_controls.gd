@@ -5,11 +5,13 @@ var active_touch := -1
 var origin := Vector2.ZERO
 var knob := Vector2.ZERO
 const RADIUS := 76.0
+var player: Node3D
 
 func _ready() -> void:
 	add_to_group("mobile_controls")
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
+	player = get_tree().get_first_node_in_group("player_character")
 
 func get_move_vector() -> Vector2:
 	return move_vector
@@ -25,11 +27,14 @@ func _input(event: InputEvent) -> void:
 			active_touch = -1
 			move_vector = Vector2.ZERO
 			queue_redraw()
-	elif event is InputEventScreenDrag and event.index == active_touch:
-		var offset: Vector2 = event.position - origin
-		knob = origin + offset.limit_length(RADIUS)
-		move_vector = Vector2(offset.x / RADIUS, offset.y / RADIUS).limit_length(1.0)
-		queue_redraw()
+	elif event is InputEventScreenDrag:
+		if event.index == active_touch:
+			var offset: Vector2 = event.position - origin
+			knob = origin + offset.limit_length(RADIUS)
+			move_vector = Vector2(offset.x / RADIUS, offset.y / RADIUS).limit_length(1.0)
+			queue_redraw()
+		elif event.position.x >= get_viewport_rect().size.x * 0.45 and player and player.has_method("rotate_camera"):
+			player.rotate_camera(event.relative)
 
 func _draw() -> void:
 	if active_touch == -1:
