@@ -1,9 +1,13 @@
 extends Node3D
 ## Primera zona de VIDA LIBRE: CUBA: tramo costero inspirado en el Malecon habanero.
-## Bloqueo 3D detallado y optimizado; los modelos fotorealistas finales se integraran aparte.
+## Blockout optimizado para Android; los modelos fotorealistas se integraran aparte.
 
 const FACADE := [Color("#d8c7a8"), Color("#d7b6a0"), Color("#c7c1a8"), Color("#b8c7c0"), Color("#e0d0ae")]
 const CAR_RED := Color("#8f3029")
+const ROAD_MIN_X := -73.0
+const ROAD_MAX_X := 73.0
+var traffic_cars: Array[Node3D] = []
+var traffic_speeds: Array[float] = []
 
 func _ready() -> void:
 	_build_coast()
@@ -12,6 +16,19 @@ func _ready() -> void:
 	_build_classic_cars()
 	_build_street_details()
 	_build_pedestrians()
+
+func _process(delta: float) -> void:
+	# Trafico sencillo y continuo: los almendrones recorren la avenida y reaparecen
+	# al otro extremo para mantener movimiento sin fisicas costosas en Android.
+	for i in range(traffic_cars.size()):
+		var car := traffic_cars[i]
+		if not is_instance_valid(car):
+			continue
+		car.position.x += traffic_speeds[i] * delta
+		if car.position.x > ROAD_MAX_X:
+			car.position.x = ROAD_MIN_X
+		elif car.position.x < ROAD_MIN_X:
+			car.position.x = ROAD_MAX_X
 
 func _material(color: Color, roughness := 0.88) -> StandardMaterial3D:
 	var m := StandardMaterial3D.new()
@@ -44,7 +61,6 @@ func _cylinder(parent: Node3D, label: String, pos: Vector3, radius: float, heigh
 	return item
 
 func _build_coast() -> void:
-	# Mar Caribe a un lado del paseo y franja costera azul.
 	_box(self, "Mar_Caribe", Vector3(0, -0.45, -47), Vector3(150, 0.3, 42), Color("#247b9b"))
 	_box(self, "Franja_agua_lejana", Vector3(0, -0.55, -68), Vector3(150, 0.2, 18), Color("#185c7d"))
 	_box(self, "Paseo_Malecon", Vector3(0, 0.0, -20), Vector3(150, 0.25, 8), Color("#b7aa91"))
@@ -101,16 +117,18 @@ func _build_havana_block() -> void:
 		_box(building, "Portal", Vector3(0, 1.25, -depth / 2.0 - 0.12), Vector3(2.0, 2.5, 0.18), Color("#4e392e"))
 
 func _build_classic_cars() -> void:
-	_make_car(Vector3(-24, 0.2, -7), 0.0, CAR_RED, "Chevrolet_1950")
-	_make_car(Vector3(10, 0.2, -7), PI, Color("#d6c9a4"), "Almendron_crema")
-	_make_car(Vector3(43, 0.2, -7), 0.0, Color("#315b76"), "Chevrolet_azul")
+	_make_car(Vector3(-24, 0.2, -4.0), 0.0, CAR_RED, "Chevrolet_1950", 7.0)
+	_make_car(Vector3(10, 0.2, -10.0), PI, Color("#d6c9a4"), "Almendron_crema", -5.5)
+	_make_car(Vector3(43, 0.2, -4.0), 0.0, Color("#315b76"), "Chevrolet_azul", 6.0)
 
-func _make_car(pos: Vector3, turn: float, paint: Color, label: String) -> void:
+func _make_car(pos: Vector3, turn: float, paint: Color, label: String, speed: float) -> void:
 	var car := Node3D.new()
 	car.name = label
 	car.position = pos
 	car.rotation.y = turn
 	add_child(car)
+	traffic_cars.append(car)
+	traffic_speeds.append(speed)
 	_box(car, "Carroceria", Vector3(0, 0.85, 0), Vector3(4.5, 1.0, 2.0), paint)
 	_box(car, "Capo", Vector3(1.35, 1.28, 0), Vector3(1.55, 0.22, 1.9), paint)
 	_box(car, "Cabina", Vector3(-0.45, 1.55, 0), Vector3(2.2, 0.85, 1.72), paint)
@@ -153,17 +171,21 @@ func _build_street_details() -> void:
 func _build_pedestrians() -> void:
 	var shirts := [Color("#b34e42"), Color("#3c7894"), Color("#a58a43"), Color("#567a50")]
 	var skins := [Color("#9b6247"), Color("#c58a65"), Color("#714b39"), Color("#d19b73")]
-	for i in range(4):
+	# Ocho vecinos con recorridos cortos por el paseo; sus pausas y giros
+	# evitan que todos parezcan caminar en fila.
+	for i in range(8):
 		var p := CharacterBody3D.new()
 		p.name = "Peaton_%02d" % (i + 1)
-		p.position = Vector3(-12.0 + i * 8.0, 0.2, -17.0)
+		var start := Vector3(-31.0 + float(i) * 9.0, 0.2, -17.0 if i % 2 == 0 else -21.0)
+		p.position = start
 		p.set_script(load("res://scripts/pedestrian.gd"))
-		p.set("patrol_points", [p.position, p.position + Vector3(0, 0, 5), p.position + Vector3(5, 0, 5)])
+		var side_step := 3.0 if i % 2 == 0 else -3.0
+		p.set("patrol_points", [start, start + Vector3(3.0, 0, 0), start + Vector3(3.0, 0, side_step), start + Vector3(-2.0, 0, side_step)])
 		var visual := Node3D.new()
 		visual.name = "Visual"
 		visual.set_script(load("res://scripts/player_visual.gd"))
-		visual.set("shirt_color", shirts[i])
-		visual.set("skin_color", skins[i])
+		visual.set("shirt_color", shirts[i % shirts.size()])
+		visual.set("skin_color", skins[i % skins.size()])
 		p.add_child(visual)
 		var collision := CollisionShape3D.new()
 		collision.position = Vector3(0, 0.9, 0)
