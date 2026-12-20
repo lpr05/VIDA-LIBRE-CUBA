@@ -252,8 +252,8 @@ function setupWorldControls(){
   pad.addEventListener('pointerdown',e=>{active=true;pad.setPointerCapture(e.pointerId);update(e);});
   pad.addEventListener('pointermove',e=>{if(active)update(e);});
   const end=()=>{active=false;moveVector={x:0,y:0};knob.style.transform='';};pad.addEventListener('pointerup',end);pad.addEventListener('pointercancel',end);
-  $('runToggle').addEventListener('click',()=>{isRunning=!isRunning;$('runToggle').classList.toggle('active',isRunning);$('runToggle').textContent=isRunning?'Caminar':'Correr';});
-  $('jumpButton').addEventListener('click',()=>{if(!isJumping){isJumping=true;setTimeout(()=>isJumping=false,550);}});
+  const runButton=$('runToggle');if(runButton)runButton.addEventListener('click',()=>{isRunning=!isRunning;runButton.classList.toggle('active',isRunning);runButton.textContent=isRunning?'Caminar':'Correr';});
+  const jumpButton=$('jumpButton');if(jumpButton)jumpButton.addEventListener('click',()=>{if(!isJumping){isJumping=true;setTimeout(()=>isJumping=false,550);}});
   renderer3D.domElement.addEventListener('pointerdown',e=>{lookPointer=e.pointerId;lookLastX=e.clientX;});
   renderer3D.domElement.addEventListener('pointermove',e=>{if(lookPointer===e.pointerId){const dx=e.clientX-lookLastX;lookLastX=e.clientX;camera3D.position.x=Math.max(-5,Math.min(5,camera3D.position.x-dx*.018));}});
   renderer3D.domElement.addEventListener('pointerup',()=>lookPointer=null);
