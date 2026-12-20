@@ -171,11 +171,7 @@ async function doAction(action) {
 document.querySelectorAll('.action-card').forEach(button => button.addEventListener('click', () => doAction(button.dataset.action)));
 $('saveNow').addEventListener('click', async () => { try { await persistSave(); toast('Partida guardada.'); } catch (e) { toast(e.message); } });
 $('signOut').addEventListener('click', async () => { await supabase.auth.signOut(); user = null; character = null; showScreen('welcome'); });
-supabase.auth.onAuthStateChange((_event, session) => {
-  if (session?.user && !user) { user = session.user; enterGame().catch(e => toast(e.message)); }
-});
-const { data: sessionData } = await supabase.auth.getSession();
-if (sessionData.session?.user) { user = sessionData.session.user; try { await enterGame(); } catch (e) { toast(e.message); } }
+// El prototipo 3D se inicia sin depender de una sesión antigua de Supabase.
 
 
 // --- Mundo 3D: calle cubana y personaje humano animado ---
@@ -271,8 +267,5 @@ function animateWorld(){
   renderer3D.render(scene3D,camera3D);
 }
 window.addEventListener('resize',()=>{const host=$('world3d');if(renderer3D&&host){camera3D.aspect=host.clientWidth/host.clientHeight;camera3D.updateProjectionMatrix();renderer3D.setSize(host.clientWidth,host.clientHeight);}});
-const worldObserver=new MutationObserver(()=>{if(!$('game').classList.contains('hidden'))init3DWorld();});
-worldObserver.observe($('game'),{attributes:true,attributeFilter:['class']});
-
-// Iniciar directamente el mundo abierto al cargar la página, sin registro ni menú.
+// Iniciar directamente el mundo abierto. No existe pantalla #game en esta versión.
 init3DWorld();
