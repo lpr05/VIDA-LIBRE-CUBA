@@ -273,3 +273,6 @@ function animateWorld(){
 window.addEventListener('resize',()=>{const host=$('world3d');if(renderer3D&&host){camera3D.aspect=host.clientWidth/host.clientHeight;camera3D.updateProjectionMatrix();renderer3D.setSize(host.clientWidth,host.clientHeight);}});
 const worldObserver=new MutationObserver(()=>{if(!$('game').classList.contains('hidden'))init3DWorld();});
 worldObserver.observe($('game'),{attributes:true,attributeFilter:['class']});
+
+// Iniciar directamente el mundo abierto al cargar la página, sin registro ni menú.
+init3DWorld();
