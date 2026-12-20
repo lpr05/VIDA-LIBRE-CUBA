@@ -55,16 +55,18 @@ export function mountWorld3D(root, options = {}) {
   const ctx=signCanvas.getContext('2d');ctx.fillStyle='#315d4d';ctx.fillRect(0,0,512,128);ctx.fillStyle='#fff4d7';ctx.font='bold 58px sans-serif';ctx.textAlign='center';ctx.fillText('BODEGA',256,83);
   const tex=new THREE.CanvasTexture(signCanvas);sign.material=new THREE.MeshBasicMaterial({map:tex});
 
-  function car(x,z,color,rot=0){
+  const traffic=[];
+  function car(x,z,color,rot=0,speed=0){
     const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=rot;scene.add(g);
     box(3.6,.85,1.75,mat(color),0,.85,0,g); box(2.0,.72,1.5,mat(0x9fc0c9,.35),-.15,1.55,0,g);
-    const wheelMat=mat(0x17191a); for(const wx of [-1.15,1.15])for(const wz of [-.9,.9]){
-      const wh=new THREE.Mesh(new THREE.CylinderGeometry(.39,.39,.2,12),wheelMat);wh.rotation.z=Math.PI/2;wh.position.set(wx,.42,wz);g.add(wh);
+    const wheelMat=mat(0x17191a); const wheels=[]; for(const wx of [-1.15,1.15])for(const wz of [-.9,.9]){
+      const wh=new THREE.Mesh(new THREE.CylinderGeometry(.39,.39,.2,12),wheelMat);wh.rotation.z=Math.PI/2;wh.position.set(wx,.42,wz);g.add(wh);wheels.push(wh);
     }
+    if(speed) traffic.push({group:g,wheels,speed,axis:'x'});
     box(.15,.22,.25,mat(0xffe2a0),1.83,.9,-.55,g);box(.15,.22,.25,mat(0xffe2a0),1.83,.9,.55,g);
     return g;
   }
-  car(-8,5,0x8e3428,Math.PI/2); car(8,-5,0xd8c9a7,-Math.PI/2); car(30,5,0x294e73,Math.PI/2);
+  car(-8,5,0x8e3428,Math.PI/2,2.1); car(8,-5,0xd8c9a7,-Math.PI/2,-1.6); car(30,5,0x294e73,Math.PI/2,1.3);
   // palms
   for(const x of [-36,-4,25,44]){
     const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.22,.36,5,7),mat(0x79533a));trunk.position.set(x,2.5,9.5);scene.add(trunk);
@@ -100,6 +102,7 @@ export function mountWorld3D(root, options = {}) {
   function frame(now){
     if(!active)return;requestAnimationFrame(frame);
     const dt=Math.min((now-last)/1000,.05);last=now;
+    for(const vehicle of traffic){vehicle.group.position.x+=vehicle.speed*dt;if(vehicle.group.position.x>58)vehicle.group.position.x=-58;if(vehicle.group.position.x< -58)vehicle.group.position.x=58;for(const wheel of vehicle.wheels)wheel.rotation.x+=vehicle.speed*dt*1.8;}
     let ax=moveX+(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0);
     let ay=moveY+(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0);
     const len=Math.hypot(ax,ay);if(len>1){ax/=len;ay/=len;}
