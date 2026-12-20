@@ -1,4 +1,5 @@
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.57.4';\nimport { mountWorld3D } from './world3d.js';
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.57.4';
+import { mountWorld3D } from './world3d.js';
 
 const SUPABASE_URL = 'https://ruicqndgfcegzatdxltj.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_6ahOvD8scPj6aZ2pzIBtJQ_asOBJ_o9';
@@ -59,6 +60,7 @@ async function enterGame() {
   await loadSave();
   renderGame();
   showScreen('game');
+  requestAnimationFrame(() => mountWorld3D($('world3d')));
 }
 $('characterForm').addEventListener('submit', async (event) => {
   event.preventDefault();
