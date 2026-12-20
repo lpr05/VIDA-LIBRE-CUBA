@@ -14,3 +14,22 @@
 .move-buttons{display:flex;gap:8px}.move-btn{border:1px solid #71836c;background:#25372f;color:#e9f1e2;border-radius:9px;padding:10px 13px;font-size:11px;font-weight:800}
 #movementStatus{font-size:10px;color:#a8b7ad;margin:0 0 0 auto}
 @media(max-width:760px){.world3d-panel{padding:12px}.world3d-heading{align-items:flex-start;flex-direction:column}.world3d-hint{font-size:9px}.world3d-controls{gap:10px}.joystick{width:60px;height:60px}#movementStatus{max-width:90px;text-align:right;line-height:1.4}}
+
+
+/* Entrada inmersiva: el juego abre directamente en el mundo, sin portada ni formularios */
+html,body.immersive{margin:0;width:100%;height:100%;min-height:100%;overflow:hidden;background:#17231f}
+body.immersive{font-family:'DM Sans',sans-serif}
+body.immersive .open-world{position:fixed;inset:0;width:100%;height:100dvh;background:#17231f}
+body.immersive #world3d{position:absolute;inset:0;width:100%;height:100%;border-radius:0;margin:0;background:linear-gradient(#8db5bf,#d4c9a9 65%,#5b6250)}
+body.immersive #world3d canvas{width:100%;height:100%;display:block}
+.world-brand{position:absolute;z-index:4;top:calc(14px + env(safe-area-inset-top));left:16px;display:flex;align-items:center;gap:9px;color:#fff;font-size:12px;font-weight:800;letter-spacing:1.6px;text-shadow:0 2px 8px #000}
+.world-brand small{display:block;font-size:8px;letter-spacing:2px;color:#d4e4c2;margin-top:3px}
+.world-brand-mark{display:grid;place-items:center;width:34px;height:34px;border:1px solid #d5e7bd;border-radius:10px;color:#e1f0c8;font:700 22px Georgia;background:#10201bbd}
+.world-hud{position:absolute;z-index:4;left:14px;right:14px;bottom:calc(102px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;gap:10px;color:#fff;font-size:9px;font-weight:800;letter-spacing:1px;text-shadow:0 2px 8px #000}
+.world-hud i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#a9d77b;margin-right:6px;box-shadow:0 0 10px #a9d77b}
+.world-controls{position:absolute;z-index:5;left:16px;bottom:calc(16px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px}
+.world-controls .joystick{width:72px;height:72px;background:#0b1512b8;border:1px solid #e6f0d477;backdrop-filter:blur(6px)}
+.world-controls .joystick-knob{width:31px;height:31px}
+.control-help{max-width:180px;color:#fff;font-size:10px;line-height:1.45;text-shadow:0 2px 8px #000}
+.world3d-loading{background:linear-gradient(#9dbdc1,#d9c8a6);color:#21352c}
+@media(min-width:800px){.world-controls{left:28px;bottom:28px}.world-hud{left:28px;right:28px;bottom:28px;justify-content:flex-end}.control-help{max-width:250px}}
